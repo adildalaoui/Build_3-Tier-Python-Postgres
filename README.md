@@ -1,86 +1,87 @@
 # 3-Tier Python + PostgreSQL Application
 
-This project is a 3-tier web application built using Python for the backend, with PostgreSQL as the database. The application consists of a presentation layer, a business logic layer, and a data access layer.
+Ce projet est une application web à 3 niveaux, développée en Python pour le back-end, avec PostgreSQL comme base de données. L’application se compose d’une couche de présentation, d’une couche de logique métier et d’une couche d’accès aux données.
 
-## Table of Contents
+## Table des matières
 
-- [Prerequisites](#prerequisites)
-- [Installation](#installation)
-  - [1. Setting Up Python Virtual Environment](#1-setting-up-python-virtual-environment)
-  - [2. Installing PostgreSQL](#2-installing-postgresql)
-  - [3. Setting Up PostgreSQL Database](#3-setting-up-postgresql-database)
-- [Running the Application](#running-the-application)
-- [License](#license)
+* [Prérequis](#prerequisites)
+* [Installation](#installation)
+  * [1. Configuration de l’environnement virtuel Python](#1-setting-up-python-virtual-environment)
+  * [2. Installation de PostgreSQL](#2-installing-postgresql)
+  * [3. Configuration de la base de données PostgreSQL](#3-setting-up-postgresql-database)
+* [Exécution de l’application](#running-the-application)
 
-## Prerequisites
 
-Before setting up the project, ensure you have the following installed on your machine:
+## Prérequis
 
-- Ubuntu (or another compatible Linux distribution)
-- Python 3.12 or higher
-- PostgreSQL
+Avant de configurer le projet, assurez-vous d’avoir les éléments suivants installés sur votre machine :
+
+* Ubuntu (ou une autre distribution Linux compatible)
+* Python 3.12 ou version supérieure
+* PostgreSQL
+
 
 ## Installation
 
-### 1. Setting Up Python Virtual Environment
+### 1. Configuration de l’environnement virtuel Python
 
-1. **Install the Python 3.12 virtual environment package:**
+1. **Installer le package d’environnement virtuel pour Python 3.12**
 
    ```bash
    sudo apt install python3.12-venv -y
    ```
 
-2. **Create a virtual environment:**
+2. **Créer un environnement virtuel:**
 
    ```bash
    python3 -m venv myenv
    ```
 
-3. **Activate the virtual environment:**
+3. **Activer l’environnement virtuel:**
 
    ```bash
    source myenv/bin/activate
    ```
 
-4. **Install required Python libraries from `requirements.txt`:**
+4. **Installer les bibliothèques Python requises à partir du fichier requirements.txt:**
 
-   First, ensure `pip` is installed:
+   Tout d’abord, assurez-vous que pip est installé :
 
    ```bash
    sudo apt install python3-pip -y
    ```
 
-   Then, install the required libraries:
+   Ensuite, installez les bibliothèques requises :
 
    ```bash
    pip3 install -r requirements.txt
    ```
 
-### 2. Installing PostgreSQL
+### 2. Installer PostgreSQL
 
-To install and set up PostgreSQL, follow these steps:
+Pour installer et configurer PostgreSQL, suivez les étapes suivantes :
 
-1. **Install PostgreSQL and additional tools:**
+1. **Installer PostgreSQL et les outils supplémentaires :**
 
    ```bash
    sudo apt-get install postgresql postgresql-contrib
    ```
 
-2. **Start the PostgreSQL service:**
+2. **Démarrer le service PostgreSQL :**
 
    ```bash
    sudo systemctl start postgresql
    ```
 
-3. **Enable PostgreSQL to start on boot:**
+3. **Activer PostgreSQL pour qu’il démarre automatiquement au démarrage ::**
 
    ```bash
    sudo systemctl enable postgresql
    ```
 
-### 3. Setting Up PostgreSQL Database
+### 3. Configuration de la base de données PostgreSQL
 
-1. **Switch to the PostgreSQL user:**
+1. **Se connecter en tant qu’utilisateur PostgreSQL:**
 
    ```bash
    sudo -i -u postgres
@@ -89,61 +90,57 @@ To install and set up PostgreSQL, follow these steps:
    psql
    ```
 
-2. **Create a new PostgreSQL user:**
+2. **Créer un nouvel utilisateur PostgreSQL:**
 
    ```sql
    CREATE USER root WITH PASSWORD 'root';
    ```
 
-3. **Create a new PostgreSQL database:**
+3. **Créer une nouvelle base de données PostgreSQL :**
 
    ```sql
    CREATE DATABASE my_database;
    ```
 
-4. **Grant all privileges on the database to the new user:**
+4. **Attribuer tous les privilèges sur la base de données au nouvel utilisateur:**
 
    ```sql
    GRANT ALL PRIVILEGES ON DATABASE my_database TO root;
    ```
 
-5. **Connect to the new database:**
+5. **Se connecter à la nouvelle base de données:**
 
    ```sql
    \c my_database
    ```
 
-6. **Grant all privileges on the public schema to the user:**
+6. **Attribuer tous les privilèges sur le schéma public à l’utilisateur:**
 
    ```sql
    GRANT ALL PRIVILEGES ON SCHEMA public TO root;
    ```
 
-7. **Grant create privileges on the database to the user:**
+7. **Attribuer les privilèges de création sur la base de données à l’utilisateur:**
 
    ```sql
    GRANT CREATE ON DATABASE my_database TO root;
    ```
 
-## Running the Application
+## Lancer l'application
 
-Once the environment and database are set up, you can run the application with the following steps:
+Une fois l’environnement et la base de données configurés, vous pouvez exécuter l’application en suivant les étapes suivantes :
 
-1. **Ensure your virtual environment is activated:**
+1. **Assurez-vous que votre environnement virtuel est activé.:**
 
    ```bash
    source myenv/bin/activate
    ```
 
-2. **Run the application:**
+2. **Lancer l'application:**
 
    ```bash
    python run.py
    ```
+L’application démarrera, et vous pourrez y accéder via l’hôte et le port spécifiés dans votre configuration.
 
-   The application will start, and you can access it via the specified host and port in your configuration.
-
-## License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
