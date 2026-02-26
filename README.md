@@ -1,6 +1,6 @@
 # 3-Tier Python + PostgreSQL Application
 
-Ce projet est une application web à 3 niveaux, développée en Python pour le back-end, avec PostgreSQL comme base de données. L’application se compose d’une couche de présentation, d’une couche de logique métier et d’une couche d’accès aux données.
+Ce projet est une application web à 3 niveaux,l'idée est faire un Build de cette application. Elle est développée en Python pour le back-end, avec PostgreSQL comme base de données. L’application se compose d’une couche de présentation, d’une couche de logique métier et d’une couche d’accès aux données.
 
 ## Table des matières
 
